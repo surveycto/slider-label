@@ -1,10 +1,10 @@
 {
-	"name" : "Slider With Labels",
-	"author" : "Dobility",
-	"version": "1.57",
-	"supportedFieldTypes": ["integer", "decimal"],
-	"externalCss": [ "jquery-ui-slider-pips-min.css", "jquery-ui.min.css" ],
-   	"externalJs": [ "jquery-3.4.1.min.js","jquery-ui.min.js","jquery-ui-slider-pips-min.js", "jquery.ui.touch-punch.min.js" ],
-	"hideDefaultRequiredMessage": false,
-	"hideDefaultConstraintMessage": false
+  "name": "Slider (with optional labels)",
+  "author": "Dobility",
+  "version": "2.8.10",
+  "supportedFieldTypes": ["integer", "decimal"],
+  "externalCss": ["nouislider.min.css"],
+  "externalJs": ["nouislider.min.js"],
+  "hideDefaultRequiredMessage": false,
+  "hideDefaultConstraintMessage": false
 }

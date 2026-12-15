@@ -1,0 +1,12 @@
+{
+  "name": "slider-label-tests",
+  "private": true,
+  "description": "Headless regression suite for the slider / slider-label field plug-in. Drives the plug-in in Chrome with a stubbed SurveyCTO host bridge.",
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}
