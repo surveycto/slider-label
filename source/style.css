@@ -1,21 +1,192 @@
-.sliderContainer {
-  width: 100%;
-  margin-right: 0;
+/* slider / slider-label field plug-in — engine: noUiSlider (see nouislider.min.css) */
+
+.scto-media-image {
+  max-width: 100%;
+  height: auto;
 }
 
+/* value_images: the band's image above the track. Use images of one size so the
+   layout does not jump between bands. The height cap is in px, not vh: Android
+   Collect sizes the plug-in's WebView to its content, so vh resolved to 0 there
+   and the image was capped at 0 px (device pass, 14 Dec 2026). */
+.scto-value-image {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  height: auto;
+  margin: 0 auto 4px auto;
+}
+.scto-value-image:not([src]) {
+  display: none;
+}
+
+/* Room for the 23px handle to overhang the 8px track on both sides */
+.scto-slider-wrap {
+  padding: 12px 14px 8px 14px;
+}
+
+/* Track */
+.scto-slider.noUi-target {
+  background: #d9d9d9;
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.scto-slider.noUi-horizontal {
+  height: 8px;
+}
+
+/* Handle: the round green-ringed thumb both plug-ins have always used */
+.scto-slider.noUi-horizontal .noUi-handle {
+  width: 23px;
+  height: 23px;
+  right: -12px;
+  top: -8px;
+  border-radius: 50%;
+  border: 2px solid #4CAF50;
+  background: #fff;
+  box-shadow: none;
+  cursor: pointer;
+}
+.scto-slider.noUi-txt-dir-rtl.noUi-horizontal .noUi-handle {
+  left: -12px;
+  right: auto;
+}
+.scto-slider .noUi-handle:before,
+.scto-slider .noUi-handle:after {
+  display: none;
+}
+.scto-slider .noUi-handle:focus {
+  outline: none;
+}
+.scto-slider .noUi-handle:focus-visible {
+  outline: 2px solid #4CAF50;
+  outline-offset: 2px;
+}
+.scto-slider:focus {
+  outline: none;
+}
+
+/* Hidden handle (hide_thumb / start=none): the track is shown, the thumb is not,
+   until the respondent interacts. */
+.scto-slider.scto-handle-hidden .noUi-origin {
+  visibility: hidden;
+}
+
+/* Read-only */
+.scto-slider[disabled] .noUi-handle {
+  cursor: default;
+  border-color: #9e9e9e;
+}
+
+/* Markers (pips). noUiSlider positions them absolutely below the track, so the
+   wrapper reserves the vertical space they need. */
+.scto-slider-wrap.scto-has-markers {
+  padding-bottom: 16px;
+}
+.scto-slider-wrap.scto-has-labels {
+  padding-bottom: 34px;
+}
+.scto-slider .noUi-pips-horizontal {
+  padding: 6px 0 0 0;
+  height: auto;
+}
+.scto-slider .noUi-marker-horizontal.noUi-marker {
+  width: 1px;
+  height: 6px;
+  margin-left: 0;
+  background: #999;
+}
+.scto-slider .noUi-marker-horizontal.noUi-marker-large {
+  height: 10px;
+}
+.scto-slider .noUi-value-horizontal {
+  font-size: 12px;
+  color: #555;
+  transform: translate(-50%, 60%);
+}
+/* A reversed scale places its pips with right: X%, so centre them from that
+   side (noUiSlider's own .noUi-rtl rule, which the rule above would override). */
+.scto-slider.noUi-rtl .noUi-value-horizontal {
+  transform: translate(50%, 60%);
+}
+
+/* Text end labels (min_label / max_label) are anchored to their end of the track
+   rather than centred on the tick, so they stay inside the field, and they wrap
+   within slightly less than half the track so both fit side by side. */
+.scto-slider .noUi-value-horizontal.scto-label-left,
+.scto-slider .noUi-value-horizontal.scto-label-right {
+  max-width: 46%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  line-height: 1.25;
+}
+.scto-slider .noUi-value-horizontal.scto-label-left {
+  transform: translate(0, 60%);
+  text-align: left;
+}
+.scto-slider .noUi-value-horizontal.scto-label-right {
+  transform: translate(0, 60%);
+  text-align: right;
+}
+/* Labels hidden by the overlap pass in script.js (their ticks remain) */
+.scto-slider .noUi-value.scto-label-collapsed {
+  display: none;
+}
+/* (script.js anchors end labels with left:0 / right:0 inline, in both directions) */
+
+/* End labels (min_label / max_label) without markers: text only, no tick */
+.scto-slider.scto-markers-none .noUi-marker {
+  display: none;
+}
+
+/* Value above the handle (value_position=above): noUiSlider's tooltip, restyled */
+.scto-slider-wrap.scto-has-tooltip {
+  padding-top: 40px;
+}
+.scto-slider .noUi-tooltip {
+  border: 1px solid #4CAF50;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.2;
+  padding: 3px 8px;
+  bottom: 28px;
+}
+.scto-slider.scto-tooltip-hidden .noUi-tooltip {
+  display: none;
+}
+
+/* Value readout */
 #slider-value {
   text-align: center;
-}
-  .slider .ui-slider-handle {
-  border-radius: 23px;
-  height: 23px;
-  width: 23px;
-  top: -7px;
-  border: 2px solid #4CAF50;
+  min-height: 1.2em;
+  margin-top: 6px;
 }
 
-.slider{
-  position: relative;
-  margin-left: 12px;
-  margin-right: 25px;
+/* Parameter problems: errors replace the slider, warnings sit below it */
+.scto-message {
+  margin-top: 8px;
+  white-space: pre-line;
+}
+.scto-message-error {
+  color: #b00020;
+}
+.scto-message-warning {
+  color: #8a6d00;
+}
+.scto-message:empty {
+  display: none;
+}
+
+/* iOS Collect's WebView detects phone numbers: a row of tick numbers such as
+   0 1 2 ... 10 was drawn as one blue, tappable phone link. Inside the slider
+   those links look and behave like the plain numbers. */
+.scto-slider-field a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
+  pointer-events: none;
 }

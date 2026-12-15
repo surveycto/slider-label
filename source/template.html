@@ -1,20 +1,16 @@
-<!-- This is the field label from the form definition -->
+<!-- Field label from the form definition (may contain HTML) -->
 <div class="label default-question-text-size"><p>{{{LABEL}}}</p></div>
 
-<!-- If there is an image specified in the media:image column, show it here -->
+<!-- media:image, media:audio, media:video from the form definition -->
 {{#MEDIAIMAGE}}
-    <img src="{{MEDIAIMAGE}}" />
+    <img src="{{MEDIAIMAGE}}" class="scto-media-image" />
 {{/MEDIAIMAGE}}
-
-<!-- If there is audio specified in the media:audio column, show it here -->
 {{#MEDIAAUDIO}}
     <audio controls>
         <source src="{{MEDIAAUDIO}}">
         Your browser does not support the audio element.
     </audio>
 {{/MEDIAAUDIO}}
-
-<!-- If there is a video specified in the media:video column, show it here -->
 {{#MEDIAVIDEO}}
     <video width="100%" height="*" controls>
         <source src="{{MEDIAVIDEO}}">
@@ -24,30 +20,17 @@
 
 <div class="hint default-hint-text-size"><p>{{{HINT}}}</p></div>
 
-<!-- If the field is marked read only, then only show the input box if there is a current answer. -->
-{{#READONLY}}
-    {{#CURRENT_ANSWER}}
-    <input
-        type="text"
-        value="{{CURRENT_ANSWER}}"
-        id="integer-field"
-        class="response default-answer-text-size"
-        readonly
-    />
-    {{/CURRENT_ANSWER}}
-{{/READONLY}}
+<!-- The slider. script.js builds it, disables it when the field is read-only,
+     and hides it entirely when the field is read-only with no answer. -->
+<div class="scto-slider-field" id="scto-slider-field">
+  <!-- value_images: one image per value band, swapped as the handle moves -->
+  <img class="scto-value-image" id="scto-value-image" alt="" />
+  <div class="scto-slider-wrap" id="scto-slider-wrap">
+    <div class="scto-slider" id="scto-slider"></div>
+  </div>
+  <!-- Current value readout (display_value=yes, or read-only with an answer) -->
+  <div class="scto-value default-answer-text-size" id="slider-value"></div>
+</div>
 
-<!-- if the field is not marked read only, show the input box always. -->
-{{^READONLY}}
-
-    <div class="sliderContainer">
-      <div class="slider"></div>
-    </div>
-
-    <!-- use this if you want to display the changing value of the slider on the screen - check the script.js too-->
-    <div class="label default-question-text-size">
-      <p id="slider-value"></p>
-    </div>
-
-
-{{/READONLY}}
+<!-- Parameter problems are reported here instead of throwing -->
+<div class="scto-message default-hint-text-size" id="scto-message"></div>
